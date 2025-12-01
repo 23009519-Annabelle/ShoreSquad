@@ -257,8 +257,7 @@ function renderWeather(area, forecast) {
 function displayWeatherError() {
     weatherWidget.innerHTML = `
         <div class="weather-card" style="text-align: center; padding: 2rem;">
-            <p style="color: #2C3E50; margin-bottom: 0.5rem;">Unable to load weather. Please try again later.</p>
-            <p style="font-size: 0.9rem; color: #999; margin-bottom: 1rem;">Check your internet connection</p>
+            <p style="color: #2C3E50; margin-bottom: 1rem;">Unable to load weather. Please try again later.<br>Check your internet connection</p>
             <button class="btn btn-primary" onclick="fetchWeatherData()" style="margin: 0 auto; display: inline-block;">Retry</button>
         </div>
     `;
