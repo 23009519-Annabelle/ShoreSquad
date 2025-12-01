@@ -248,8 +248,8 @@ function renderFourDayForecast(forecasts, updateTimestamp) {
                 <div class="forecast-details">
                     <p class="forecast-text">${forecast.forecast}</p>
                     <div class="forecast-metrics">
-                        <span class="metric"><strong>🌡️</strong> ${tempLow}°-${tempHigh}°C</span>
-                        <span class="metric"><strong>💧</strong> ${humidity}%</span>
+                        <span class="metric"><strong>🌡️</strong> ${tempLow}°C–${tempHigh}°C</span>
+                        <span class="metric"><strong>💧</strong> ${humidity}% RH</span>
                         <span class="metric"><strong>💨</strong> ${windSpeed} km/h ${windDir}</span>
                     </div>
                 </div>
