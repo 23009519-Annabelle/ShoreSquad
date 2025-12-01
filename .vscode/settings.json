@@ -1,0 +1,29 @@
+{
+    "liveServer.settings.port": 5500,
+    "liveServer.settings.host": "localhost",
+    "liveServer.settings.root": "/",
+    "liveServer.settings.mount": [],
+    "liveServer.settings.donotVerifyTags": false,
+    "liveServer.settings.donotShowInfoMsg": false,
+    "liveServer.settings.ignoreFiles": [
+        ".vscode/**",
+        ".gitignore",
+        ".DS_Store",
+        "node_modules/**",
+        ".git/**"
+    ],
+    "liveServer.settings.wait": 100,
+    "liveServer.settings.fullReload": false,
+    "liveServer.settings.useWebExt": false,
+    "liveServer.settings.useExternalExt": false,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "files.exclude": {
+        ".DS_Store": true,
+        "node_modules": true
+    },
+    "search.exclude": {
+        "node_modules": true,
+        ".git": true
+    }
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ShoreSquad: Rally your crew, track weather, and hit the next beach cleanup with our dope map app!">
+    <meta name="theme-color" content="#0066CC">
+    <title>ShoreSquad - Beach Cleanup Mobilized</title>
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1 class="logo">🌊 ShoreSquad</h1>
+                <p class="tagline">Crew. Cleanup. Change.</p>
+            </div>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#explore" class="nav-link">Explore</a></li>
+                <li><a href="#events" class="nav-link">Weather</a></li>
+                <li><a href="#crew" class="nav-link">Crew</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" role="banner">
+        <div class="hero-content">
+            <h2 class="hero-title">Rally Your Crew, Clean Our Beaches</h2>
+            <p class="hero-subtitle">Find beaches near you, track the weather, and join your community in making a real environmental impact.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" id="ctaBtn">Start Cleanup</button>
+                <button class="btn btn-secondary" id="exploreBtn">Explore Beaches</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Features Section -->
+        <section class="features" id="explore" aria-labelledby="features-heading">
+            <h2 id="features-heading" class="section-title">Why ShoreSquad?</h2>
+            <div class="features-grid">
+                <article class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>Find Beaches</h3>
+                    <p>Discover beaches near you with interactive maps and detailed information about cleanup needs.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">🌤️</div>
+                    <h3>Track Weather</h3>
+                    <p>Real-time weather updates help you plan the perfect cleanup day with your crew.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Rally Your Crew</h3>
+                    <p>Connect with local volunteers, invite friends, and build your community for maximum impact.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Track Impact</h3>
+                    <p>See how much trash you and your crew have collected and celebrate your environmental wins.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Weather Widget Section -->
+        <section class="weather-section" id="events" aria-labelledby="weather-heading">
+            <h2 id="weather-heading" class="section-title">Current Beach Conditions</h2>
+            <div class="weather-widget" id="weather">
+                <p class="loading">Loading weather data...</p>
+            </div>
+        </section>
+
+        <!-- Crew Section -->
+        <section class="crew-section" id="crew" aria-labelledby="crew-heading">
+            <h2 id="crew-heading" class="section-title">Your Crew</h2>
+            <div class="crew-container">
+                <form class="crew-form" id="crewForm" aria-label="Add crew member form">
+                    <input type="text" id="crewName" placeholder="Enter crew member name" aria-label="Crew member name" maxlength="50" required>
+                    <input type="email" id="crewEmail" placeholder="Email address" aria-label="Email address" maxlength="100" required>
+                    <button type="submit" class="btn btn-primary">Add to Crew</button>
+                </form>
+                <div class="crew-list" id="crewList" aria-live="polite" aria-label="Crew members list">
+                    <p class="empty-state">Your crew is empty. Add members to get started!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section" id="about" aria-labelledby="about-heading">
+            <h2 id="about-heading" class="section-title">About ShoreSquad</h2>
+            <div class="about-content">
+                <p>ShoreSquad is mobilizing young people to clean beaches and protect our oceans. By combining interactive maps, real-time weather tracking, and social features, we make environmental action accessible, fun, and community-driven.</p>
+                <p>Every beach cleanup matters. Every crew member makes a difference. Join us in rallying your squad to create lasting environmental change.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <p>&copy; 2025 ShoreSquad. Rallying crews to clean beaches worldwide.</p>
+            <ul class="footer-links">
+                <li><a href="#privacy">Privacy</a></li>
+                <li><a href="#terms">Terms</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js" defer></script>
+</body>
+</html>

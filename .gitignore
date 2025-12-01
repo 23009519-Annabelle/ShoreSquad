@@ -1,0 +1,47 @@
+# ShoreSquad - Dependencies & Environment
+
+# Node modules
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*.swo
+*~
+
+# Windows
+Thumbs.db
+*.bak
+
+# IDE
+.vscode/extensions.json
+*.sublime-workspace
+*.sublime-project
+.idea/
+*.iml
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build & Distribution
+dist/
+build/
+*.min.js
+*.min.css
+
+# Testing
+coverage/
+.nyc_output/
+
+# OS
+.Trash*
+.cache/
+
+# Misc
+.editorconfig
