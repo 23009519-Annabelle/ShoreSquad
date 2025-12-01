@@ -424,6 +424,84 @@ button:focus {
     border: none;
 }
 
+.map-info {
+    margin-top: 2rem;
+    max-width: 100%;
+}
+
+.map-location-pin {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    align-items: flex-start;
+    background: linear-gradient(135deg, #F8F9FA 0%, #FFFFFF 100%);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border-left: 4px solid #FFB81C;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.pin-icon {
+    font-size: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 60px;
+}
+
+.pin-details h4 {
+    color: #0066CC;
+    margin-bottom: 0.75rem;
+    font-size: 1.2rem;
+}
+
+.pin-details p {
+    margin: 0.5rem 0;
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.pin-details p strong {
+    color: #2C3E50;
+}
+
+.pin-details button {
+    width: fit-content;
+}
+
+/* Responsive Map Info */
+@media (max-width: 768px) {
+    .map-location-pin {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .pin-icon {
+        text-align: center;
+        font-size: 2rem;
+        min-width: auto;
+    }
+
+    .map-container iframe {
+        height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .map-container iframe {
+        height: 250px;
+    }
+
+    .pin-details h4 {
+        font-size: 1.1rem;
+    }
+
+    .pin-details p {
+        font-size: 0.9rem;
+    }
+}
+
 /* Weather Section */
 .weather-section {
     padding: 4rem 20px;
