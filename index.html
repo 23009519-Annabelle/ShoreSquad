@@ -23,7 +23,6 @@
         <div class="navbar-container">
             <div class="navbar-brand">
                 <h1 class="logo">🌊 ShoreSquad</h1>
-                <p class="tagline">Crew. Cleanup. Change.</p>
             </div>
             <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
                 <span></span>
@@ -31,84 +30,161 @@
                 <span></span>
             </button>
             <ul class="nav-menu" id="navMenu">
-                <li><a href="#explore" class="nav-link">Explore</a></li>
-                <li><a href="#events" class="nav-link">Weather</a></li>
-                <li><a href="#crew" class="nav-link">Crew</a></li>
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#cleanups" class="nav-link">Events</a></li>
+                <li><a href="#map" class="nav-link">Map</a></li>
+                <li><a href="#weather" class="nav-link">Weather</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <header class="hero" role="banner">
+    <header class="hero" role="banner" id="home">
         <div class="hero-content">
-            <h2 class="hero-title">Rally Your Crew, Clean Our Beaches</h2>
-            <p class="hero-subtitle">Find beaches near you, track the weather, and join your community in making a real environmental impact.</p>
+            <h2 class="hero-title">Rally Your Crew, Clean Our Shores</h2>
+            <p class="hero-subtitle">Track real-time weather, join local cleanups, and turn eco-action into squad time. Let's keep SG beaches clean—lah! 🌊</p>
             <div class="hero-buttons">
-                <button class="btn btn-primary" id="ctaBtn">Start Cleanup</button>
-                <button class="btn btn-secondary" id="exploreBtn">Explore Beaches</button>
+                <button class="btn btn-primary" id="joinBtn">Join a Cleanup</button>
+                <button class="btn btn-secondary" id="startBtn">Start Your Own</button>
             </div>
         </div>
     </header>
 
     <!-- Main Content -->
     <main class="container">
+        <!-- Impact Stats Section -->
+        <section class="impact-stats" aria-labelledby="stats-heading">
+            <h2 id="stats-heading" class="sr-only">ShoreSquad Impact Statistics</h2>
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-icon">🌊</div>
+                    <div class="stat-number">1.2k+</div>
+                    <div class="stat-label">Squad Members</div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon">🏖️</div>
+                    <div class="stat-number">89</div>
+                    <div class="stat-label">Cleanups Hosted</div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon">♻️</div>
+                    <div class="stat-number">3.2T</div>
+                    <div class="stat-label">kg Waste Collected</div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon">🌍</div>
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">Beaches Revived</div>
+                </article>
+            </div>
+        </section>
+
         <!-- Features Section -->
         <section class="features" id="explore" aria-labelledby="features-heading">
             <h2 id="features-heading" class="section-title">Why ShoreSquad?</h2>
             <div class="features-grid">
                 <article class="feature-card">
-                    <div class="feature-icon">📍</div>
-                    <h3>Find Beaches</h3>
-                    <p>Discover beaches near you with interactive maps and detailed information about cleanup needs.</p>
+                    <div class="feature-icon">🗺️</div>
+                    <h3>Live SG Map</h3>
+                    <p>See active cleanup zones—from Pasir Ris to East Coast—and join the nearest one.</p>
                 </article>
                 <article class="feature-card">
                     <div class="feature-icon">🌤️</div>
-                    <h3>Track Weather</h3>
-                    <p>Real-time weather updates help you plan the perfect cleanup day with your crew.</p>
+                    <h3>SG Weather Ready</h3>
+                    <p>Get NEA-sourced forecasts so you never get caught in a downpour.</p>
                 </article>
                 <article class="feature-card">
                     <div class="feature-icon">👥</div>
-                    <h3>Rally Your Crew</h3>
-                    <p>Connect with local volunteers, invite friends, and build your community for maximum impact.</p>
+                    <h3>Squad Up</h3>
+                    <p>Create a crew, invite friends via WhatsApp, and track your cleanups together.</p>
                 </article>
                 <article class="feature-card">
                     <div class="feature-icon">📊</div>
-                    <h3>Track Impact</h3>
-                    <p>See how much trash you and your crew have collected and celebrate your environmental wins.</p>
+                    <h3>See Your Impact</h3>
+                    <p>Watch your kg count rise and unlock 'Beach Guardian' badges.</p>
                 </article>
             </div>
         </section>
 
-        <!-- Weather Widget Section -->
-        <section class="weather-section" id="events" aria-labelledby="weather-heading">
-            <h2 id="weather-heading" class="section-title">Current Beach Conditions</h2>
+        <!-- Upcoming Cleanups Section -->
+        <section class="cleanups-section" id="cleanups" aria-labelledby="cleanups-heading">
+            <h2 id="cleanups-heading" class="section-title">Next Cleanups Near You</h2>
+            <p class="section-subtitle">No travel far—just show up and help!</p>
+            
+            <div class="search-bar-container">
+                <input type="text" class="search-bar" id="searchBar" placeholder="Search beach, park, or postal code…" aria-label="Search cleanups">
+            </div>
+
+            <div class="cleanups-grid">
+                <article class="cleanup-card">
+                    <div class="cleanup-header">
+                        <span class="cleanup-icon">📍</span>
+                        <h3>Pasir Ris Beach Cleanup</h3>
+                    </div>
+                    <p class="cleanup-date">📅 Dec 7, 2025 | 4:00 PM</p>
+                    <p class="cleanup-volunteers">👥 22 volunteers</p>
+                    <button class="btn btn-sm">Join This Cleanup</button>
+                </article>
+                <article class="cleanup-card">
+                    <div class="cleanup-header">
+                        <span class="cleanup-icon">📍</span>
+                        <h3>East Coast Park Mission</h3>
+                    </div>
+                    <p class="cleanup-date">📅 Dec 10, 2025 | 9:00 AM</p>
+                    <p class="cleanup-volunteers">👥 18 volunteers</p>
+                    <button class="btn btn-sm">Join This Cleanup</button>
+                </article>
+                <article class="cleanup-card">
+                    <div class="cleanup-header">
+                        <span class="cleanup-icon">📍</span>
+                        <h3>Changi Beach Revive</h3>
+                    </div>
+                    <p class="cleanup-date">📅 Dec 14, 2025 | 3:30 PM</p>
+                    <p class="cleanup-volunteers">👥 31 volunteers</p>
+                    <button class="btn btn-sm">Join This Cleanup</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="map-section" id="map" aria-labelledby="map-heading">
+            <h2 id="map-heading" class="section-title">See Cleanups on the Map</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8196758219903!2d103.93253631159166!3d1.3759877619001297!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da190c2c8b6c95%3A0x53a24b57e8209151!2sPasir%20Ris%20Beach!5e0!3m2!1sen!2ssg!4v1703028000000" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Pasir Ris Beach Location"></iframe>
+            </div>
+        </section>
+
+        <!-- Weather Section -->
+        <section class="weather-section" id="weather-section" aria-labelledby="weather-heading">
+            <h2 id="weather-heading" class="section-title">Live SG Weather Check</h2>
+            <p class="section-subtitle">Plan smart with NEA-verified forecasts</p>
             <div class="weather-widget" id="weather">
                 <p class="loading">Loading weather data...</p>
             </div>
-        </section>
-
-        <!-- Crew Section -->
-        <section class="crew-section" id="crew" aria-labelledby="crew-heading">
-            <h2 id="crew-heading" class="section-title">Your Crew</h2>
-            <div class="crew-container">
-                <form class="crew-form" id="crewForm" aria-label="Add crew member form">
-                    <input type="text" id="crewName" placeholder="Enter crew member name" aria-label="Crew member name" maxlength="50" required>
-                    <input type="email" id="crewEmail" placeholder="Email address" aria-label="Email address" maxlength="100" required>
-                    <button type="submit" class="btn btn-primary">Add to Crew</button>
-                </form>
-                <div class="crew-list" id="crewList" aria-live="polite" aria-label="Crew members list">
-                    <p class="empty-state">Your crew is empty. Add members to get started!</p>
-                </div>
+            <div class="weather-timestamp">
+                <p id="weatherTime">Last updated: Loading...</p>
+                <p>Source: NEA Singapore</p>
             </div>
         </section>
 
-        <!-- About Section -->
+        <!-- Crew/About Section -->
         <section class="about-section" id="about" aria-labelledby="about-heading">
             <h2 id="about-heading" class="section-title">About ShoreSquad</h2>
             <div class="about-content">
-                <p>ShoreSquad is mobilizing young people to clean beaches and protect our oceans. By combining interactive maps, real-time weather tracking, and social features, we make environmental action accessible, fun, and community-driven.</p>
-                <p>Every beach cleanup matters. Every crew member makes a difference. Join us in rallying your squad to create lasting environmental change.</p>
+                <p>ShoreSquad is mobilizing young Singaporeans to clean our beaches and protect our marine ecosystem. By combining real-time weather tracking, live cleanup events, and social features, we make environmental action accessible, fun, and community-driven.</p>
+                <p>Every beach cleanup matters. Every crew member makes a difference. Join us in rallying your squad to create lasting environmental change across Singapore's shores.</p>
+                <div class="crew-container" style="margin-top: 2rem;">
+                    <h3 style="margin-bottom: 1rem; text-align: center;">Build Your Cleanup Crew</h3>
+                    <form class="crew-form" id="crewForm" aria-label="Add crew member form">
+                        <input type="text" id="crewName" placeholder="Enter crew member name" aria-label="Crew member name" maxlength="50" required>
+                        <input type="email" id="crewEmail" placeholder="Email address" aria-label="Email address" maxlength="100" required>
+                        <button type="submit" class="btn btn-primary">Add to Crew</button>
+                    </form>
+                    <div class="crew-list" id="crewList" aria-live="polite" aria-label="Crew members list">
+                        <p class="empty-state">Your crew is empty. Add members to get started!</p>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
@@ -116,12 +192,26 @@
     <!-- Footer -->
     <footer class="footer" role="contentinfo">
         <div class="footer-content">
-            <p>&copy; 2025 ShoreSquad. Rallying crews to clean beaches worldwide.</p>
-            <ul class="footer-links">
-                <li><a href="#privacy">Privacy</a></li>
-                <li><a href="#terms">Terms</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <ul class="social-links">
+                    <li><a href="#instagram" aria-label="Instagram">Instagram</a></li>
+                    <li><a href="#tiktok" aria-label="TikTok">TikTok</a></li>
+                    <li><a href="#telegram" aria-label="Telegram">Telegram</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#privacy">Privacy</a></li>
+                    <li><a href="#terms">Terms</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <p class="copyright">&copy; 2025 ShoreSquad SG. Clean beaches, strong squad. 🌊</p>
+            </div>
         </div>
     </footer>
 

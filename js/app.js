@@ -238,6 +238,9 @@ function getWeatherEmoji(description) {
 function renderWeather(area, forecast) {
     const emoji = getWeatherEmoji(forecast);
     const capitalizedForecast = forecast.charAt(0).toUpperCase() + forecast.slice(1);
+    const now = new Date();
+    const timeString = now.toLocaleTimeString('en-SG', { hour: '2-digit', minute: '2-digit', hour12: true });
+    const dateString = now.toLocaleDateString('en-SG', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
 
     weatherWidget.innerHTML = `
         <div class="weather-card">
@@ -247,6 +250,10 @@ function renderWeather(area, forecast) {
                 <div class="weather-temp">${emoji} ${capitalizedForecast}</div>
                 <p style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">24-hour forecast from NEA</p>
             </div>
+        </div>
+        <div class="weather-timestamp">
+            <p><strong>Last Updated:</strong> ${timeString}</p>
+            <p><strong>Date:</strong> ${dateString}</p>
         </div>
     `;
 }
@@ -273,19 +280,29 @@ setInterval(fetchWeatherData, 1800000);
 // 4. CALL-TO-ACTION BUTTONS
 // ============================================
 
-const ctaBtn = document.getElementById('ctaBtn');
-const exploreBtn = document.getElementById('exploreBtn');
+const joinBtn = document.getElementById('joinBtn');
+const startBtn = document.getElementById('startBtn');
 
-ctaBtn.addEventListener('click', () => {
-    // Scroll to crew section
-    document.getElementById('crew').scrollIntoView({ behavior: 'smooth' });
-    crewNameInput.focus();
-});
+if (joinBtn) {
+    joinBtn.addEventListener('click', () => {
+        // Scroll to about section (crew signup)
+        const aboutSection = document.querySelector('.about-section');
+        if (aboutSection) {
+            aboutSection.scrollIntoView({ behavior: 'smooth' });
+            crewNameInput.focus();
+        }
+    });
+}
 
-exploreBtn.addEventListener('click', () => {
-    // Scroll to features section
-    document.getElementById('explore').scrollIntoView({ behavior: 'smooth' });
-});
+if (startBtn) {
+    startBtn.addEventListener('click', () => {
+        // Scroll to impact-stats section
+        const statsSection = document.querySelector('.impact-stats');
+        if (statsSection) {
+            statsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+}
 
 // ============================================
 // 5. KEYBOARD NAVIGATION & ACCESSIBILITY
