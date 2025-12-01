@@ -430,41 +430,109 @@ button:focus {
     background: linear-gradient(135deg, #F8F9FA 0%, rgba(0, 102, 204, 0.05) 100%);
 }
 
-.weather-widget {
-    max-width: 600px;
+.forecast-container {
+    max-width: 1200px;
     margin: 2rem auto;
+}
+
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.forecast-card {
     background: white;
-    padding: 2rem;
+    padding: 1.5rem;
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 4px solid #0066CC;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 }
 
-.weather-card {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 1.5rem;
+.forecast-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 102, 204, 0.15);
+}
+
+.forecast-date {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #E0E0E0;
 }
 
-.weather-icon {
-    font-size: 3rem;
-}
-
-.weather-info h4 {
-    margin-bottom: 0.5rem;
-    color: #0066CC;
-}
-
-.weather-temp {
-    font-size: 1.8rem;
+.day-name {
     font-weight: 700;
+    font-size: 1.1rem;
     color: #0066CC;
+}
+
+.date {
+    font-size: 0.9rem;
+    color: #999;
+}
+
+.forecast-icon {
+    font-size: 2.5rem;
+    text-align: center;
+}
+
+.forecast-details {
+    flex: 1;
+}
+
+.forecast-text {
+    font-weight: 600;
+    color: #2C3E50;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.forecast-metrics {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.metric {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #555;
+    padding: 0.5rem;
+    background: #F8F9FA;
+    border-radius: 6px;
+}
+
+.metric strong {
+    font-size: 1rem;
+}
+
+.forecast-footer {
+    text-align: center;
+    padding-top: 1rem;
+    border-top: 1px solid #E0E0E0;
+    font-size: 0.85rem;
+    color: #999;
+}
+
+.forecast-footer p {
+    margin: 0;
 }
 
 .loading {
     color: #0066CC;
     font-weight: 600;
     text-align: center;
+    padding: 2rem;
+    font-size: 1rem;
 }
 
 .weather-timestamp {
@@ -686,7 +754,8 @@ button:focus {
 
     .stats-grid,
     .features-grid,
-    .cleanups-grid {
+    .cleanups-grid,
+    .forecast-grid {
         grid-template-columns: 1fr;
     }
 
@@ -713,6 +782,20 @@ button:focus {
 
     .map-container iframe {
         height: 300px;
+    }
+
+    .forecast-card {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1rem;
+    }
+
+    .forecast-date {
+        grid-column: 1 / -1;
+    }
+
+    .forecast-icon {
+        font-size: 2rem;
     }
 }
 

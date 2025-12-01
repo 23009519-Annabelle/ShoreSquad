@@ -166,16 +166,13 @@ renderCrew();
 const weatherWidget = document.getElementById('weather');
 
 /**
- * Fetch weather data from NEA Singapore API with CORS proxy
+ * Fetch 4-day weather forecast from NEA Singapore API (no CORS proxy needed - CORS enabled)
  */
 async function fetchWeatherData() {
     try {
-        const apiUrl = 'https://api.data.gov.sg/v1/environment/24-hour-weather-forecast';
-        const corsProxy = 'https://corsproxy.io/?';
-        const encodedUrl = encodeURIComponent(apiUrl);
-        const proxyUrl = corsProxy + encodedUrl;
+        const apiUrl = 'https://api.data.gov.sg/v1/environment/4-day-weather-forecast';
 
-        const response = await fetch(proxyUrl, {
+        const response = await fetch(apiUrl, {
             headers: {
                 'Accept': 'application/json'
             }
@@ -185,19 +182,13 @@ async function fetchWeatherData() {
 
         const data = await response.json();
 
-        // Extract forecast for Pasir Ris (case-insensitive)
-        const pasirRisData = data.items[0].general.forecast.find(item =>
-            item.area.toLowerCase() === 'pasir ris' ||
-            item.area.toLowerCase().includes('pasir')
-        );
-
-        if (!pasirRisData) {
-            // Fallback to first area if Pasir Ris not found
-            const firstArea = data.items[0].general.forecast[0];
-            renderWeather(firstArea.area, firstArea.forecast);
-        } else {
-            renderWeather('Pasir Ris', pasirRisData.forecast);
+        if (!data.items || !data.items[0] || !data.items[0].forecasts) {
+            throw new Error('Invalid API response structure');
         }
+
+        const forecasts = data.items[0].forecasts;
+        const updateTimestamp = data.items[0].update_timestamp;
+        renderFourDayForecast(forecasts, updateTimestamp);
     } catch (error) {
         console.error('Weather Error:', error);
         displayWeatherError();
@@ -233,29 +224,59 @@ function getWeatherEmoji(description) {
 }
 
 /**
- * Render weather data in the widget
+ * Render 4-day forecast in the widget
  */
-function renderWeather(area, forecast) {
-    const emoji = getWeatherEmoji(forecast);
-    const capitalizedForecast = forecast.charAt(0).toUpperCase() + forecast.slice(1);
-    const now = new Date();
-    const timeString = now.toLocaleTimeString('en-SG', { hour: '2-digit', minute: '2-digit', hour12: true });
-    const dateString = now.toLocaleDateString('en-SG', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+function renderFourDayForecast(forecasts, updateTimestamp) {
+    const cards = forecasts.map((forecast, index) => {
+        const date = new Date(forecast.date);
+        const dayName = date.toLocaleDateString('en-SG', { weekday: 'short' });
+        const dateStr = date.toLocaleDateString('en-SG', { month: 'short', day: 'numeric' });
+        const emoji = getWeatherEmoji(forecast.forecast);
+        const tempHigh = forecast.temperature.high;
+        const tempLow = forecast.temperature.low;
+        const humidity = forecast.relative_humidity.high;
+        const windSpeed = forecast.wind.speed.high;
+        const windDir = forecast.wind.direction;
+
+        return `
+            <article class="forecast-card">
+                <div class="forecast-date">
+                    <div class="day-name">${dayName}</div>
+                    <div class="date">${dateStr}</div>
+                </div>
+                <div class="forecast-icon">${emoji}</div>
+                <div class="forecast-details">
+                    <p class="forecast-text">${forecast.forecast}</p>
+                    <div class="forecast-metrics">
+                        <span class="metric"><strong>🌡️</strong> ${tempLow}°-${tempHigh}°C</span>
+                        <span class="metric"><strong>💧</strong> ${humidity}%</span>
+                        <span class="metric"><strong>💨</strong> ${windSpeed} km/h ${windDir}</span>
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join('');
+
+    const updateTime = new Date(updateTimestamp).toLocaleTimeString('en-SG', { 
+        hour: '2-digit', 
+        minute: '2-digit', 
+        hour12: true 
+    });
 
     weatherWidget.innerHTML = `
-        <div class="weather-card">
-            <div class="weather-icon">${emoji}</div>
-            <div class="weather-info">
-                <h4>${area}</h4>
-                <div class="weather-temp">${emoji} ${capitalizedForecast}</div>
-                <p style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">24-hour forecast from NEA</p>
-            </div>
+        <div class="forecast-grid">
+            ${cards}
         </div>
-        <div class="weather-timestamp">
-            <p><strong>Last Updated:</strong> ${timeString}</p>
-            <p><strong>Date:</strong> ${dateString}</p>
+        <div class="forecast-footer">
+            <p>Updated at ${updateTime} | Courtesy of National Environment Agency</p>
         </div>
     `;
+
+    // Update timestamp display
+    const timeEl = document.getElementById('weatherTime');
+    if (timeEl) {
+        timeEl.textContent = `Last updated: ${updateTime}`;
+    }
 }
 
 /**
